@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --color-space-900: #0a0a1a;
+  --color-space-800: #0f0f2a;
+  --color-space-700: #16163a;
+  --color-space-600: #1e1e4a;
+  --color-space-500: #2a2a5a;
+  --color-space-400: #4a4a7a;
+  --color-space-300: #7a7aaa;
+  --color-space-200: #aaaaea;
+  --color-space-100: #dadaff;
+  --color-nasa-blue: #0b3d91;
+  --color-nasa-red: #fc3d21;
+  --color-nebula-purple: #7c3aed;
+  --color-nebula-pink: #ec4899;
+  --color-aurora-green: #10b981;
+  --color-aurora-cyan: #06b6d4;
+  --color-solar-orange: #f59e0b;
+  --color-solar-yellow: #fbbf24;
+  --color-danger-red: #ef4444;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-space-500) transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-space-900);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.glass {
+  background: rgba(15, 15, 42, 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(122, 122, 170, 0.15);
+}
+
+.glass-light {
+  background: rgba(30, 30, 74, 0.4);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(122, 122, 170, 0.1);
+}
+
+.glow-blue {
+  box-shadow: 0 0 20px rgba(11, 61, 145, 0.3), 0 0 60px rgba(11, 61, 145, 0.1);
+}
+
+.glow-purple {
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.3), 0 0 60px rgba(124, 58, 237, 0.1);
+}
+
+.glow-green {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.3), 0 0 60px rgba(16, 185, 129, 0.1);
+}
+
+.glow-orange {
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.3), 0 0 60px rgba(245, 158, 11, 0.1);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #7c3aed, #06b6d4, #10b981);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-solar {
+  background: linear-gradient(135deg, #f59e0b, #ef4444, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-starfield {
+  background-image: 
+    radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 80%, rgba(255,255,255,0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 40%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 20% 90%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 50%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 80% 15%, rgba(255,255,255,0.2) 0%, transparent 100%);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(120px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(120px) rotate(-360deg); }
+}
+
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-orbit { animation: orbit 10s linear infinite; }
